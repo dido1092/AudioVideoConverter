@@ -46,11 +46,12 @@
             textBoxURL = new TextBox();
             buttonDownloadURL = new Button();
             buttonSameDIR = new Button();
+            label4 = new Label();
             SuspendLayout();
             // 
             // richTextBoxItems
             // 
-            richTextBoxItems.Location = new Point(12, 147);
+            richTextBoxItems.Location = new Point(12, 159);
             richTextBoxItems.Name = "richTextBoxItems";
             richTextBoxItems.Size = new Size(609, 267);
             richTextBoxItems.TabIndex = 0;
@@ -58,32 +59,35 @@
             // 
             // buttonAdd
             // 
+            buttonAdd.BackColor = SystemColors.ActiveCaption;
             buttonAdd.Location = new Point(12, 20);
             buttonAdd.Name = "buttonAdd";
             buttonAdd.Size = new Size(70, 39);
             buttonAdd.TabIndex = 1;
             buttonAdd.Text = "Add";
-            buttonAdd.UseVisualStyleBackColor = true;
+            buttonAdd.UseVisualStyleBackColor = false;
             buttonAdd.Click += buttonAdd_Click;
             // 
             // buttonRemove
             // 
+            buttonRemove.BackColor = SystemColors.ActiveCaption;
             buttonRemove.Location = new Point(111, 20);
             buttonRemove.Name = "buttonRemove";
             buttonRemove.Size = new Size(70, 39);
             buttonRemove.TabIndex = 2;
             buttonRemove.Text = "Remove";
-            buttonRemove.UseVisualStyleBackColor = true;
+            buttonRemove.UseVisualStyleBackColor = false;
             buttonRemove.Click += buttonRemove_Click;
             // 
             // buttonStart
             // 
+            buttonStart.BackColor = SystemColors.ActiveCaption;
             buttonStart.Location = new Point(528, 20);
             buttonStart.Name = "buttonStart";
             buttonStart.Size = new Size(93, 39);
             buttonStart.TabIndex = 3;
             buttonStart.Text = "Convert";
-            buttonStart.UseVisualStyleBackColor = true;
+            buttonStart.UseVisualStyleBackColor = false;
             buttonStart.Click += buttonStart_Click;
             // 
             // comboBoxFormats
@@ -93,22 +97,23 @@
             comboBoxFormats.Items.AddRange(new object[] { "MP3", "MKV", "AVI", "FLV", "MP4" });
             comboBoxFormats.Location = new Point(89, 475);
             comboBoxFormats.Name = "comboBoxFormats";
-            comboBoxFormats.Size = new Size(107, 23);
+            comboBoxFormats.Size = new Size(77, 23);
             comboBoxFormats.TabIndex = 4;
+            comboBoxFormats.SelectedIndexChanged += comboBoxFormats_SelectedIndexChanged;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(19, 478);
+            label1.Location = new Point(18, 478);
             label1.Name = "label1";
-            label1.Size = new Size(63, 15);
+            label1.Size = new Size(64, 15);
             label1.TabIndex = 5;
             label1.Text = "Format To:";
             // 
             // labelItems
             // 
             labelItems.AutoSize = true;
-            labelItems.Location = new Point(528, 417);
+            labelItems.Location = new Point(528, 429);
             labelItems.Name = "labelItems";
             labelItems.Size = new Size(48, 15);
             labelItems.TabIndex = 6;
@@ -117,7 +122,7 @@
             // labelPath
             // 
             labelPath.AutoSize = true;
-            labelPath.Location = new Point(12, 581);
+            labelPath.Location = new Point(12, 559);
             labelPath.Name = "labelPath";
             labelPath.Size = new Size(34, 15);
             labelPath.TabIndex = 7;
@@ -143,17 +148,18 @@
             // 
             // buttonBrowse
             // 
-            buttonBrowse.Location = new Point(528, 512);
+            buttonBrowse.BackColor = SystemColors.ActiveCaption;
+            buttonBrowse.Location = new Point(528, 507);
             buttonBrowse.Name = "buttonBrowse";
-            buttonBrowse.Size = new Size(93, 23);
+            buttonBrowse.Size = new Size(93, 33);
             buttonBrowse.TabIndex = 10;
             buttonBrowse.Text = "Browse...";
-            buttonBrowse.UseVisualStyleBackColor = true;
+            buttonBrowse.UseVisualStyleBackColor = false;
             buttonBrowse.Click += buttonBrowse_Click;
             // 
             // progressBarAll
             // 
-            progressBarAll.Location = new Point(12, 422);
+            progressBarAll.Location = new Point(12, 434);
             progressBarAll.Name = "progressBarAll";
             progressBarAll.Size = new Size(510, 10);
             progressBarAll.TabIndex = 13;
@@ -161,54 +167,68 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(202, 478);
+            label3.Location = new Point(172, 478);
             label3.Name = "label3";
-            label3.Size = new Size(56, 15);
+            label3.Size = new Size(55, 15);
             label3.TabIndex = 14;
             label3.Text = "Exp: AAC";
             // 
             // buttonClear
             // 
+            buttonClear.BackColor = SystemColors.ActiveCaption;
             buttonClear.Location = new Point(213, 20);
             buttonClear.Name = "buttonClear";
             buttonClear.Size = new Size(70, 39);
             buttonClear.TabIndex = 15;
             buttonClear.Text = "Clear All";
-            buttonClear.UseVisualStyleBackColor = true;
+            buttonClear.UseVisualStyleBackColor = false;
             buttonClear.Click += buttonClear_Click;
             // 
             // textBoxURL
             // 
-            textBoxURL.Location = new Point(12, 109);
+            textBoxURL.Location = new Point(12, 130);
             textBoxURL.Name = "textBoxURL";
             textBoxURL.Size = new Size(510, 23);
             textBoxURL.TabIndex = 16;
             // 
             // buttonDownloadURL
             // 
-            buttonDownloadURL.Location = new Point(528, 109);
+            buttonDownloadURL.BackColor = SystemColors.ActiveCaption;
+            buttonDownloadURL.Location = new Point(528, 123);
             buttonDownloadURL.Name = "buttonDownloadURL";
-            buttonDownloadURL.Size = new Size(93, 23);
+            buttonDownloadURL.Size = new Size(93, 30);
             buttonDownloadURL.TabIndex = 17;
-            buttonDownloadURL.Text = "Download URL";
-            buttonDownloadURL.UseVisualStyleBackColor = true;
+            buttonDownloadURL.Text = "Download";
+            buttonDownloadURL.UseVisualStyleBackColor = false;
             buttonDownloadURL.Click += buttonDownloadURL_Click;
             // 
             // buttonSameDIR
             // 
-            buttonSameDIR.Location = new Point(12, 80);
+            buttonSameDIR.BackColor = SystemColors.ActiveCaption;
+            buttonSameDIR.Location = new Point(528, 546);
             buttonSameDIR.Name = "buttonSameDIR";
-            buttonSameDIR.Size = new Size(70, 23);
+            buttonSameDIR.Size = new Size(93, 28);
             buttonSameDIR.TabIndex = 18;
             buttonSameDIR.Text = "Same DIR";
-            buttonSameDIR.UseVisualStyleBackColor = true;
+            buttonSameDIR.UseVisualStyleBackColor = false;
             buttonSameDIR.Click += buttonSameDIR_Click;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(12, 112);
+            label4.Name = "label4";
+            label4.Size = new Size(28, 15);
+            label4.TabIndex = 19;
+            label4.Text = "URL";
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(670, 605);
+            BackColor = SystemColors.Control;
+            ClientSize = new Size(635, 605);
+            Controls.Add(label4);
             Controls.Add(buttonSameDIR);
             Controls.Add(buttonDownloadURL);
             Controls.Add(textBoxURL);
@@ -255,5 +275,6 @@
         private TextBox textBoxURL;
         private Button buttonDownloadURL;
         private Button buttonSameDIR;
+        private Label label4;
     }
 }

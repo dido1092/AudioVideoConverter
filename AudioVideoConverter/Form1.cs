@@ -1,11 +1,18 @@
-using FFMpegCore;
+﻿using FFMpegCore;
 using FFMpegCore.Enums;
-using Microsoft.WindowsAPICodePack.Shell.PropertySystem;
+using Grpc.Core;
+using Microsoft.AspNetCore.Http;
 using Microsoft.WindowsAPICodePack.Shell;
+using Microsoft.WindowsAPICodePack.Shell.PropertySystem;
 using System.Diagnostics;
-using Xabe.FFmpeg;
+using System.Globalization;
 using System.Text;
-using YoutubeExplode;
+using System.Windows;
+using VideoLibrary;
+using Xabe.FFmpeg;
+using YoutubeDLSharp;
+using YoutubeDLSharp.Helpers;
+using YoutubeExtractor;
 
 namespace AudioVideoConverter
 {
@@ -66,7 +73,7 @@ namespace AudioVideoConverter
             }
             else
             {
-                MessageBox.Show("Select a song please!");
+                System.Windows.MessageBox.Show("Select a song please!");
             }
         }
 
@@ -200,18 +207,18 @@ namespace AudioVideoConverter
                                 Convert(Mp4);
                             }
 
-                            MessageBox.Show("Waiting Complete");
+                            System.Windows.MessageBox.Show("Waiting Complete");
 
-                            buttonStart.BackColor = Color.White;
+                            buttonStart.BackColor = System.Drawing.SystemColors.ActiveCaption;
                         }
                         else
                         {
-                            MessageBox.Show("Select format please!");
+                            System.Windows.MessageBox.Show("Select format please!");
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Add files please!");
+                        System.Windows.MessageBox.Show("Add files please!");
                     }
                 }
             }
@@ -312,6 +319,7 @@ namespace AudioVideoConverter
         private async void buttonDownloadURL_Click(object sender, EventArgs e)
         {
             string videoURL = textBoxURL.Text;
+
             string outputDir = comboBoxDestination.Text;
 
             try
@@ -322,66 +330,71 @@ namespace AudioVideoConverter
                     {
                         buttonDownloadURL.BackColor = Color.Red;
 
-                        await DownloadYouTubeVideo(videoURL, outputDir);
+                        //await Utils.DownloadYtDlp();   // downloads yt-dlp.exe to current folder
+                        //await Utils.DownloadFFmpeg();
 
-                        MessageBox.Show("Download Success!");
+                        progressBarAll.Maximum = 0;
+                        progressBarAll.Minimum = 0;
+                        progressBarAll.Maximum = 100;
 
-                        buttonDownloadURL.BackColor = Color.White;
+                        var ytdl = new YoutubeDL();
+
+                        ytdl.OutputFolder = outputDir;
+
+                        var result = await ytdl.RunVideoDownload(videoURL
+                        //progress: new Progress<YoutubeDLSharp.DownloadProgress>((p) =>
+                        //{
+                        //    //progressBarAll.Value += (int)p.Progress; //NOT WORKING!
+                        //})
+                        );
+
+                        //File.WriteAllBytes(outputDir + "\\" + removedDiacriticsString, video.GetBytes());
+
+                        System.Windows.MessageBox.Show("Download Success!");
+
+                        buttonDownloadURL.BackColor = System.Drawing.SystemColors.ActiveCaption;
                     }
                     else
                     {
-                        MessageBox.Show("Choice a distination directory!");
+                        System.Windows.MessageBox.Show("Choice a distination directory!");
                     }
                 }
                 else
                 {
-                    MessageBox.Show("Enter URL please!");
+                    System.Windows.MessageBox.Show("Enter URL please!");
                 }
 
             }
             catch (Exception)
             {
-                MessageBox.Show("Download Unsuccess!");
+                System.Windows.MessageBox.Show("Download Unsuccess!");
 
                 buttonDownloadURL.BackColor = Color.White;
             }
 
         }
-        static async Task DownloadYouTubeVideo(string videoUrl, string outputDirectory)
+        public string RemoveDiacritics(string text)
         {
-            var youtube = new YoutubeClient();
-            var video = await youtube.Videos.GetAsync(videoUrl);
+            var normalized = text.Normalize(NormalizationForm.FormD);
+            var builder = new StringBuilder();
 
-            // Sanitize the video title to remove invalid characters from the file name
-            string sanitizedTitle = string.Join("_", video.Title.Split(Path.GetInvalidFileNameChars()));
-
-            // Get all available muxed streams
-            var streamManifest = await youtube.Videos.Streams.GetManifestAsync(video.Id);
-            var muxedStreams = streamManifest.GetMuxedStreams().OrderByDescending(s => s.VideoQuality).ToList();
-
-            if (muxedStreams.Any())
+            foreach (var ch in normalized)
             {
-                var streamInfo = muxedStreams.First();
-                using var httpClient = new HttpClient();
-                var stream = await httpClient.GetStreamAsync(streamInfo.Url);
-                var datetime = DateTime.Now;
-
-                string outputFilePath = Path.Combine(outputDirectory, $"{sanitizedTitle}.{streamInfo.Container}");
-                using var outputStream = File.Create(outputFilePath);
-                await stream.CopyToAsync(outputStream);
-
-                Console.WriteLine("Download completed!");
-                Console.WriteLine($"Video saved as: {outputFilePath}{datetime}");
+                var unicodeCategory = CharUnicodeInfo.GetUnicodeCategory(ch);
+                if (unicodeCategory != UnicodeCategory.NonSpacingMark)
+                {
+                    builder.Append(ch);
+                }
             }
-            else
-            {
-                Console.WriteLine($"No suitable video stream found for {video.Title}.");
-            }
+
+            return builder.ToString().Normalize(NormalizationForm.FormC);
         }
-
         private void buttonSameDIR_Click(object sender, EventArgs e)
         {
-            comboBoxDestination.Text = pathToAddFiles;
+            if (pathToAddFiles != string.Empty)
+            {
+                comboBoxDestination.Text = pathToAddFiles;
+            }
         }
 
         private void comboBoxDestination_SelectedIndexChanged(object sender, EventArgs e)
@@ -391,7 +404,12 @@ namespace AudioVideoConverter
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            comboBoxFormats.Text = "MP3";
+        }
 
+        private void comboBoxFormats_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
         }
     }
 }
